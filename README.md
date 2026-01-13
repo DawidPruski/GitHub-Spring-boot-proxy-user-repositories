@@ -6,16 +6,6 @@ This proxy is written in Java and uses Spring Boot MVC architecture allowing the
 
 ![Proxy output on endpoint](images/Proxy_output_on_endpoint.png)
 
-### Assumptions
-
-The goal of this task was to build an application with:
-
-- No pagination
-- No security/authentication and no caching
-- Minimal model classes
-- All classes in the same package
-- No WebFlux
-
 ### How it works
 
 Below is a diagram representing the data flow of the application:

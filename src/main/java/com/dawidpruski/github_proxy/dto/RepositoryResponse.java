@@ -1,4 +1,4 @@
-package com.dawidpruski.github_proxy;
+package com.dawidpruski.github_proxy.dto;
 
 import java.util.List;
 

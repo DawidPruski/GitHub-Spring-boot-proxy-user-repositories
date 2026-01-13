@@ -1,4 +1,4 @@
-package com.dawidpruski.github_proxy;
+package com.dawidpruski.github_proxy.client;
 
 import java.util.List;
 
@@ -9,22 +9,25 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.dawidpruski.github_proxy.dto.GithubBranchDTO;
+import com.dawidpruski.github_proxy.dto.GithubRepoDTO;
+
 @Component
-public class GithubProxyClient {
+public final class GithubProxyClient {
 
     private final RestClient restClient;
 
-    public GithubProxyClient(RestClient restClient) {
+    public GithubProxyClient(final RestClient restClient) {
         this.restClient = restClient;
     }
 
-    public List<GithubRepoDTO> getUserRepositories(String username) {
+    public List<GithubRepoDTO> getUserRepositories(final String username) {
 
         try {
-            List<GithubRepoDTO> response = restClient.get()
+            var response = restClient.get()
                     .uri("/users/{username}/repos", username)
                     .retrieve()
-                    .body(new ParameterizedTypeReference<>() {
+                    .body(new ParameterizedTypeReference<List<GithubRepoDTO>>() {
                     });
             return response;
         } catch (RestClientResponseException e) {
@@ -40,10 +43,10 @@ public class GithubProxyClient {
 
     public List<GithubBranchDTO> getRepositoryBranches(String username, String repoName) {
         try {
-            List<GithubBranchDTO> response = restClient.get()
+            var response = restClient.get()
                     .uri("/repos/{username}/{repoName}/branches", username, repoName)
                     .retrieve()
-                    .body(new ParameterizedTypeReference<>() {
+                    .body(new ParameterizedTypeReference<List<GithubBranchDTO>>() {
                     });
             return response;
         } catch (RestClientResponseException e) {
